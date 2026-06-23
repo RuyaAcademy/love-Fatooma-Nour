@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فاطمة نور ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose:    #e8577a;
+    --blush:   #f7b8c8;
+    --deep:    #1a0510;
+    --maroon:  #6b1f3a;
+    --cream:   #fff5f8;
+    --gold:    #f0c060;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ===== STARFIELD ===== */
+  #stars {
+    position: fixed; inset: 0; z-index: 0;
+    pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--d, 3s) ease-in-out infinite var(--delay, 0s);
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50%       { opacity: 1;   transform: scale(1.4); }
+  }
+
+  /* ===== FLOATING HEARTS ===== */
+  #hearts-bg {
+    position: fixed; inset: 0; z-index: 1;
+    pointer-events: none; overflow: hidden;
+  }
+  .heart-float {
+    position: absolute;
+    bottom: -60px;
+    font-size: var(--fs, 1.4rem);
+    animation: floatUp var(--dur, 8s) ease-in infinite var(--del, 0s);
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg);   opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+  }
+
+  /* ===== WRAPPER ===== */
+  .wrapper { position: relative; z-index: 10; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    position: relative;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,87,122,0.35) 0%, transparent 70%);
+    animation: pulse-glow 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { transform: scale(1);    opacity: 0.8; }
+    50%       { transform: scale(1.15); opacity: 1;   }
+  }
+
+  .big-heart {
+    font-size: clamp(4rem, 15vw, 9rem);
+    display: inline-block;
+    animation: heartbeat 1.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 24px var(--rose));
+    line-height: 1;
+    margin-bottom: 0.3em;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14%       { transform: scale(1.18); }
+    28%       { transform: scale(1); }
+    42%       { transform: scale(1.12); }
+    70%       { transform: scale(1); }
+  }
+
+  .name-line {
+    font-family: 'Amiri', serif;
+    font-size: clamp(3rem, 12vw, 7rem);
+    font-weight: 700;
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--blush) 50%, var(--rose) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+    background-size: 200%;
+    letter-spacing: 0.04em;
+  }
+  @keyframes shimmer {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  .subtitle {
+    font-size: clamp(1rem, 3.5vw, 1.4rem);
+    color: var(--blush);
+    margin-top: 0.6em;
+    letter-spacing: 0.06em;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.8s;
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 2rem;
+    font-size: 1.5rem;
+    animation: bounce 1.8s ease-in-out infinite;
+    opacity: 0.6; color: var(--blush);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(8px); }
+  }
+
+  /* ===== SECTION SHARED ===== */
+  section {
+    padding: 5rem 1.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  section.visible { opacity: 1; transform: translateY(0); }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    background: rgba(232,87,122,0.12);
+    border: 1px solid rgba(232,87,122,0.3);
+    border-radius: 50px;
+    padding: 0.3em 1em;
+    margin-bottom: 1.2rem;
+  }
+
+  h2 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.8rem, 6vw, 3rem);
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  /* ===== REASONS CARDS ===== */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(232,87,122,0.2);
+    border-radius: 20px;
+    padding: 1.6rem 1.3rem;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--rose);
+    box-shadow: 0 16px 40px rgba(232,87,122,0.25);
+  }
+  .card-icon { font-size: 2.2rem; margin-bottom: 0.7rem; display: block; }
+  .card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--blush);
+    margin-bottom: 0.4rem;
+  }
+  .card p { font-size: 0.88rem; color: rgba(255,245,248,0.65); line-height: 1.7; }
+
+  /* ===== POEM ===== */
+  .poem-box {
+    background: linear-gradient(135deg, rgba(107,31,58,0.3), rgba(232,87,122,0.1));
+    border: 1px solid rgba(240,192,96,0.25);
+    border-radius: 28px;
+    padding: 2.5rem 2rem;
+    margin-top: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .poem-box::before {
+    content: '❝';
+    position: absolute; top: -0.2rem; right: 1.2rem;
+    font-size: 5rem;
+    color: rgba(240,192,96,0.12);
+    font-family: serif;
+    line-height: 1;
+  }
+  .poem-line {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.05rem, 3vw, 1.35rem);
+    line-height: 2.1;
+    color: var(--cream);
+    text-align: center;
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  .poem-line.show {
+    animation: slideIn 0.7s ease forwards;
+  }
+  @keyframes slideIn {
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ===== BIRTHDAY SECTION ===== */
+  .bday-hero {
+    text-align: center;
+    margin-top: 2rem;
+  }
+  .date-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 2.5rem 0;
+    flex-wrap: wrap;
+  }
+  .date-bubble {
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(232,87,122,0.35);
+    border-radius: 24px;
+    padding: 1.8rem 2.2rem;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    position: relative;
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+  .date-bubble:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 40px rgba(232,87,122,0.35);
+  }
+  .date-bubble .who {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    color: var(--rose);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .date-bubble .dnum {
+    font-size: clamp(3rem, 9vw, 5rem);
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold), var(--rose));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .date-bubble .dmonth {
+    font-size: 0.9rem;
+    color: var(--blush);
+    margin-top: 0.3rem;
+  }
+  .date-connector {
+    font-size: 2.5rem;
+    color: var(--rose);
+    animation: heartbeat 1.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px var(--rose));
+  }
+  .bday-tagline {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.15rem, 4vw, 1.7rem);
+    color: var(--cream);
+    line-height: 1.9;
+    margin-top: 0.5rem;
+  }
+  /* Timeline of shared day */
+  .shared-timeline {
+    margin-top: 3rem;
+    position: relative;
+    padding-right: 2rem;
+  }
+  .shared-timeline::before {
+    content: '';
+    position: absolute;
+    right: 0.45rem; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--rose), transparent);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 2rem;
+    padding-right: 1.5rem;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .tl-item.show { opacity: 1; transform: translateX(0); }
+  .tl-dot {
+    position: absolute;
+    right: -0.35rem; top: 0.35rem;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--rose);
+    box-shadow: 0 0 12px var(--rose);
+  }
+  .tl-time {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .tl-text {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    color: var(--cream);
+    line-height: 1.7;
+  }
+  
+  /* ===== PROMISE ===== */
+  .promise-list {
+    list-style: none;
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .promise-list li {
+    display: flex; align-items: flex-start; gap: 0.8rem;
+    background: rgba(255,255,255,0.03);
+    border-right: 3px solid var(--rose);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(255,245,248,0.85);
+  }
+  .promise-list li span.ico { font-size: 1.4rem; flex-shrink: 0; }
+
+  /* ===== FINAL CTA ===== */
+  .final {
+    text-align: center;
+    padding: 5rem 1.5rem 6rem;
+  }
+  .final p {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.3rem, 5vw, 2rem);
+    color: var(--blush);
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+  }
+  .cta-hearts {
+    font-size: 2.5rem;
+    letter-spacing: 0.2em;
+    animation: heartbeat 1.4s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    text-align: center;
+    color: rgba(232,87,122,0.3);
+    font-size: 1.1rem;
+    letter-spacing: 0.6em;
+    margin: 0.5rem 0;
+  }
+
+/* ===== MUSIC PLAYER ===== */
+.music-player {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.music-btn {
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(232,87,122,0.35);
+  border-radius: 50px;
+  padding: 0.6em 1.4em;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--blush);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(6px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: 0.04em;
+}
+.music-btn:hover {
+  border-color: var(--rose);
+  background: rgba(232,87,122,0.15);
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(232,87,122,0.3);
+}
+.music-btn.active {
+  background: var(--rose);
+  color: white;
+  border-color: var(--rose);
+  box-shadow: 0 0 25px rgba(232,87,122,0.4);
+}
+.music-btn .icon {
+  font-size: 1.1rem;
+}
+
+  /* ===== UTILITIES ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div id="stars"></div>
+<!-- Floating hearts -->
+<div id="hearts-bg"></div>
+
+<div class="wrapper">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="big-heart">❤️</div>
+    <h1 class="name-line">فاطمة نور</h1>
+    <p class="subtitle">نور عيني ونور قلبي ✨</p>
+    <div class="music-player">
+      <button class="music-btn" data-song="habib alby elnano.m4a">
+        <span class="icon">🎵</span> حبيب القلب
+      </button>
+      <button class="music-btn" data-song="ymkn ahbak.m4a">
+        <span class="icon">🎵</span> يمكن أحبك
+      </button>
+    </div>
+    <div class="scroll-hint">↓</div>
+  </div>
+
+  <!-- REASONS -->
+  <section id="reasons">
+    <div class="section-tag">لماذا أحبكِ</div>
+    <h2>أسباب لا تنتهي...</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">🌙</span>
+        <h3>روحكِ</h3>
+        <p>روحكِ نقية زي ضوء القمر، بتضيء كل مكان بتمشي فيه</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">😊</span>
+        <h3>ابتسامتكِ</h3>
+        <p>لما بتبتسمي، الدنيا كلها بتتحول لحاجة تانية خالص</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌹</span>
+        <h3>لطفكِ</h3>
+        <p>قلبك الطيب ده هو أجمل حاجة فيكِ، أحسن من أي وردة</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">💫</span>
+        <h3>عيونكِ</h3>
+        <p>عيونك بتحكي حاجات كتير من غير ما تتكلمي</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔥</span>
+        <h3>قوتكِ</h3>
+        <p>بنت قوية ومحددة ومش بتستسلم، ده بيجنني فيكِ</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌸</span>
+        <h3>أنوثتكِ</h3>
+        <p>في كل تفصيلة فيكِ جمال ورقة ما فيش زيهم</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- POEM -->
+  <section id="poem">
+    <div class="section-tag">من القلب</div>
+    <h2>كلمات</h2>
+    <div class="poem-box">
+      <p class="poem-line" data-delay="0">يا فاطمة يا نور العين والقلب</p>
+      <p class="poem-line" data-delay="200">انتِ اللي في بالي وانتِ اللي بحبّ</p>
+      <div class="divider">· · · · ·</div>
+      <p class="poem-line" data-delay="400">اسمك لما بقوله حاسس بدفا</p>
+      <p class="poem-line" data-delay="600">واللي جوّايا من حبّك ما يوصفشي وصفا</p>
+      <div class="divider">· · · · ·</div>
+      <p class="poem-line" data-delay="800">ربنا خلقك نور وسط ضلام</p>
+      <p class="poem-line" data-delay="1000">وانتِ معايا الدنيا بتبقى تمام</p>
+    </div>
+  </section>
+
+  <!-- BIRTHDAY SECTION -->
+  <section id="birthday">
+    <div class="section-tag">المعجزة اللي ما حدش لاحظها</div>
+    <h2>١٥ ديسمبر... يوم واحد، روحين</h2>
+
+    <div class="bday-hero">
+      <div class="date-display">
+        <div class="date-bubble">
+          <div class="who">أنا</div>
+          <div class="dnum">١٥</div>
+          <div class="dmonth">ديسمبر</div>
+        </div>
+        <div class="date-connector">❤️</div>
+        <div class="date-bubble">
+          <div class="who">فاطمة نور</div>
+          <div class="dnum">١٥</div>
+          <div class="dmonth">ديسمبر</div>
+        </div>
+      </div>
+
+      <p class="bday-tagline">
+        من بين ٣٦٥ يوم في السنة...<br>
+        ربنا اختار إننا نيجي للدنيا في نفس اليوم 🌙
+      </p>
+    </div>
+
+    <!-- Shared day timeline -->
+    <div class="shared-timeline" id="bdayTimeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">قبل ما نتقابل</div>
+        <div class="tl-text">كل سنة كنا بنتقسّم كيكة ميلاد في نفس اليوم... من غير ما نعرف بعض</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">لما اكتشفت</div>
+        <div class="tl-text">حسيت إن ده مش صدفة خالص... ده توقيت من ربنا</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">١٥ ديسمبر دلوقتي</div>
+        <div class="tl-text">يوم ميلادنا بقى يوم واحد مش اتنين... يوم بنحتفل فيه بإننا موجودين في نفس الدنيا 💫</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">١٥ ديسمبر الجاي ✨</div>
+        <div class="tl-text">هيكون أحلى من كل السنين اللي فاتت... لأنك جنبي</div>
+      </div>
+    </div>
+
+    
+    <!-- Shared Destiny -->
+    <div class="poem-box" style="margin-top:3rem">
+      <h3 style="text-align:center;color:#f0c060;margin-bottom:1rem;font-family:'Amiri',serif;font-size:2rem">هل هي صدفة؟</h3>
+      <p class="bday-tagline">
+      ١٥ ديسمبر مش مجرد تاريخ...<br>
+      ده اليوم اللي ربنا كتب فيه بداية حكايتين مختلفتين،<br>
+      وبعد سنين طويلة خلى الحكايتين يتقابلوا في سطر واحد ❤️
+      </p>
+      <div class="shared-timeline">
+        <div class="tl-item show">
+          <div class="tl-dot"></div>
+          <div class="tl-text">نفس الشمس أشرقت يوم ميلادنا.</div>
+        </div>
+        <div class="tl-item show">
+          <div class="tl-dot"></div>
+          <div class="tl-text">نفس التاريخ اتكتب في شهادة الميلاد.</div>
+        </div>
+        <div class="tl-item show">
+          <div class="tl-dot"></div>
+          <div class="tl-text">ومن بين ملايين الناس... انتهى الطريق عند بعض.</div>
+        </div>
+      </div>
+      <p class="bday-wish">
+      لو كان في علامة صغيرة من القدر تتشاف بالعين، فأكيد كانت ١٥/١٢ ✨
+      <br>كل ما أبص للتاريخ ده بحس إنه مش يوم ميلادنا بس... ده بصمة مشتركة بينا.
+      </p>
+    </div>
+</section>
+
+  <!-- PROMISES -->
+  <section id="promises">
+    <div class="section-tag">وعودي</div>
+    <h2>وعود من أعمق قلبي</h2>
+    <ul class="promise-list">
+      <li><span class="ico">🌙</span>هكون جنبك في كل لحظة، صعبة كانت أو حلوة</li>
+      <li><span class="ico">💪</span>هحميكِ وهحمي ابتسامتك وما أخليها تروح</li>
+      <li><span class="ico">🤲</span>هاحترمك وهاحترم قرارك وكلامك دايماً</li>
+      <li><span class="ico">🌹</span>هفضل أقولك كل يوم إنك أهم حاجة عندي</li>
+      <li><span class="ico">⭐</span>هسعّدك بقدر ما أقدر، وأكتر كمان</li>
+    </ul>
+  </section>
+
+  <!-- FINAL -->
+  <div class="final">
+    <p>يا فاطمة نور... أنتِ مش بس اسم،<br>أنتِ احساس كامل جوّايا مش قادر أوصفه</p>
+    <div class="cta-hearts">❤️ 🌹 ❤️</div>
+  </div>
+
+</div>
+
+<script>
+// ── Stars ──────────────────────────────────────────────
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 130; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const sz = Math.random() * 2.5 + 0.5;
+  s.style.cssText = `
+    width:${sz}px; height:${sz}px;
+    left:${Math.random()*100}%;
+    top:${Math.random()*100}%;
+    --d:${(Math.random()*4+2).toFixed(1)}s;
+    --delay:-${(Math.random()*6).toFixed(1)}s;
+  `;
+  starsEl.appendChild(s);
+}
+
+// ── Floating Hearts ────────────────────────────────────
+const heartsEl = document.getElementById('hearts-bg');
+const symbols = ['❤️','💕','💖','💗','💓','🌹','💝','✨','💞'];
+function spawnHeart() {
+  const h = document.createElement('div');
+  h.className = 'heart-float';
+  h.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+  const dur = (Math.random()*7+6).toFixed(1);
+  const del = (Math.random()*3).toFixed(1);
+  const fs  = (Math.random()*1.4+0.8).toFixed(2);
+  h.style.cssText = `
+    left:${Math.random()*100}%;
+    --dur:${dur}s; --del:${del}s; --fs:${fs}rem;
+  `;
+  heartsEl.appendChild(h);
+  setTimeout(() => h.remove(), (+dur + +del) * 1000 + 200);
+}
+setInterval(spawnHeart, 600);
+for (let i=0; i<8; i++) setTimeout(spawnHeart, i*200);
+
+// ── Music Player ──────────────────────────────────────
+const audio = new Audio();
+audio.loop = true;
+let currentBtn = null;
+
+document.querySelectorAll('.music-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const song = btn.dataset.song;
+
+    if (currentBtn === btn) {
+      // Toggle play/pause for same button
+      if (audio.paused) {
+        audio.play();
+        btn.classList.add('active');
+      } else {
+        audio.pause();
+        btn.classList.remove('active');
+      }
+      return;
+    }
+
+    // Switch to different song
+    if (currentBtn) currentBtn.classList.remove('active');
+    audio.src = song;
+    audio.play();
+    btn.classList.add('active');
+    currentBtn = btn;
+  });
+});
+
+// ── Intersection Observer ──────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      if (e.target.id === 'poem') triggerPoem();
+      if (e.target.id === 'birthday') triggerBirthday();
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+// ── Poem lines ─────────────────────────────────────────
+function triggerPoem() {
+  document.querySelectorAll('.poem-line').forEach(line => {
+    const delay = +line.dataset.delay;
+    setTimeout(() => line.classList.add('show'), delay);
+  });
+}
+
+// ── Birthday Timeline ──────────────────────────────────
+function triggerBirthday() {
+  document.querySelectorAll('#bdayTimeline .tl-item').forEach((item, i) => {
+    setTimeout(() => item.classList.add('show'), i * 300);
+  });
+}
+
+// ── Countdown to Dec 15 ────────────────────────────────
+function updateCountdown() {
+  const now = new Date();
+  let next = new Date(now.getFullYear(), 11, 15); // Dec = month 11
+  if (now > next) next = new Date(now.getFullYear() + 1, 11, 15);
+  const diff = next - now;
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('cd-days').textContent  = pad(d);
+  document.getElementById('cd-hours').textContent = pad(h);
+  document.getElementById('cd-mins').textContent  = pad(m);
+  document.getElementById('cd-secs').textContent  = pad(s);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
